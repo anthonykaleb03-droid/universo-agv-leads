@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Universo AGV Leads</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AGV Leads">
+<meta name="theme-color" content="#050b18">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23050b18'/%3E%3Cpath d='M90 28 L138 140 L114 140 L90 82 L66 140 L42 140 Z' fill='%23d4af37'/%3E%3Crect x='62' y='112' width='56' height='10' rx='5' fill='%23f5d67b'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23050b18'/%3E%3Cpath d='M90 28 L138 140 L114 140 L90 82 L66 140 L42 140 Z' fill='%23d4af37'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#04070f;--navy2:#0b1f3a;--card:#0a1830;--card2:#0e2142;--gold:#d4af37;--gold2:#f5d67b;--text:#f4f6fb;--muted:#9fb0c9;--line:rgba(212,175,55,.22);--danger:#ff5a5a;--radius:20px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:radial-gradient(900px 500px at 80% -10%,#14305e 0%,transparent 60%),radial-gradient(700px 420px at -10% 10%,#1a1405 0%,transparent 55%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;min-height:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
+input,select,textarea{width:100%;background:#060f22;border:1px solid rgba(159,176,201,.25);border-radius:14px;padding:13px 14px;outline:none;color:var(--text)}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px;font-weight:600}
+.wrap{max-width:560px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px 118px}
+.auth{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:24px 18px calc(24px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto}
+.logo{width:92px;height:92px;border-radius:26px;margin:0 auto 16px;background:linear-gradient(145deg,#0b1f3a,#04070f);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;box-shadow:0 18px 44px rgba(0,0,0,.55)}
+.logo span{font-size:44px;font-weight:800;background:linear-gradient(180deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1.title{text-align:center;margin:0;font-size:30px}h1.title em{font-style:normal;color:var(--gold)}
+.sub{text-align:center;color:var(--muted);margin:8px 0 22px;font-size:14px;line-height:1.5}
+.panel{background:linear-gradient(180deg,rgba(14,33,66,.92),rgba(7,20,38,.96));border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px;border-radius:16px;font-weight:700;font-size:16px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1405;box-shadow:0 10px 26px rgba(212,175,55,.28);text-decoration:none}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:rgba(159,176,201,.1);color:var(--text);box-shadow:none;border:1px solid rgba(159,176,201,.25)}
+.btn.danger{background:rgba(255,90,90,.14);color:var(--danger);box-shadow:none;border:1px solid rgba(255,90,90,.4)}
+.link{color:var(--gold2);font-weight:600;text-align:center;display:block;margin:14px auto 0;font-size:14px}
+.notice{background:rgba(212,175,55,.1);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13px;color:#e8dcc0;line-height:1.55;margin-top:16px}
+.err{color:var(--danger);font-size:13px;min-height:18px;margin-top:10px;text-align:center}
+header.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.avatar{width:52px;height:52px;border-radius:50%;flex:0 0 auto;border:2px solid var(--gold);background:linear-gradient(145deg,var(--navy2),#04070f);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--gold2);overflow:hidden;position:relative;padding:0}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar .cam{position:absolute;right:0;bottom:0;background:var(--gold);color:#1a1405;border-radius:50%;width:18px;height:18px;font-size:11px;display:flex;align-items:center;justify-content:center}
+.hello{flex:1;min-width:0}.hello small{color:var(--muted);display:block;font-size:12px}
+.hello strong{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.brand{text-align:right}.brand b{color:var(--gold);letter-spacing:.06em;font-size:13px}
+.brand small{display:block;color:var(--muted);font-size:11px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid rgba(159,176,201,.16);border-radius:var(--radius);padding:16px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.card .k{font-size:12px;color:var(--muted);font-weight:600}
+.card .v{font-size:30px;font-weight:800;margin-top:4px}.card .v.gold{color:var(--gold2)}
+.card.wide{grid-column:1/-1}
+h2.sec{font-size:18px;margin:24px 0 12px}h2.sec span{color:var(--gold)}
+.big-new{margin:16px 0 4px;font-size:18px;padding:18px;border-radius:20px}
+.funnel-row{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:13px}
+.funnel-row .nm{width:150px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{flex:1;height:10px;background:rgba(159,176,201,.14);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;transition:width .5s}
+.progress{height:12px;background:rgba(159,176,201,.14);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:99px;transition:width .5s}
+.goal-head{display:flex;justify-content:space-between;font-size:14px}.goal-head b{color:var(--gold2)}
+.muted{color:var(--muted);font-size:13px}
+.empty{text-align:center;color:var(--muted);padding:34px 18px;line-height:1.6}
+.empty .ic{font-size:40px;display:block;margin-bottom:8px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.lead{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid rgba(159,176,201,.16);border-radius:var(--radius);padding:15px;margin-top:12px;box-shadow:0 10px 26px rgba(0,0,0,.32)}
+.lead-head{display:flex;align-items:flex-start;gap:10px}
+.lead-head .info{flex:1;min-width:0;text-align:left;padding:0}
+.lead-head .name{font-weight:800;font-size:17px}
+.lead-head .meta{color:var(--muted);font-size:13px;margin-top:2px;line-height:1.6}
+.plate{display:inline-block;background:#e8edf5;color:#0a1830;font-weight:800;letter-spacing:.08em;border-radius:7px;padding:2px 8px;font-size:12px;border:1.5px solid #0a1830}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:99px;white-space:nowrap}
+.badge i{width:8px;height:8px;border-radius:50%;background:currentColor;display:block}
+.actions{display:flex;gap:9px;margin-top:13px}
+.act{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:11px;border-radius:13px;font-weight:700;font-size:14px;text-decoration:none}
+.act.wa{background:#128c4b;color:#fff}
+.act.call{background:rgba(159,176,201,.13);color:var(--text);border:1px solid rgba(159,176,201,.3)}
+.act.edit{background:rgba(212,175,55,.14);color:var(--gold2);border:1px solid var(--line)}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(4,8,17,.94);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:8px 6px calc(20px + env(safe-area-inset-bottom))}
+nav.bottom .row{max-width:560px;margin:0 auto;display:flex;align-items:flex-end}
+nav.bottom button{flex:1;color:var(--muted);font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;position:relative}
+nav.bottom button .ic{font-size:21px;line-height:1}
+nav.bottom button.on{color:var(--gold2)}
+nav.bottom .fabwrap{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;margin:0 4px}
+nav.bottom .fab{width:62px;height:62px;border-radius:50%;margin-top:-30px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1405;font-size:32px;font-weight:800;box-shadow:0 14px 32px rgba(212,175,55,.4);display:flex;align-items:center;justify-content:center;padding:0}
+nav.bottom .fabwrap small{font-size:11px;color:var(--gold2);font-weight:700;margin-top:3px}
+.count-dot{position:absolute;top:0;right:calc(50% - 24px);background:var(--danger);color:#fff;font-size:10px;font-weight:800;min-width:18px;height:18px;border-radius:99px;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.68);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:linear-gradient(180deg,#0c1e3c,#060f22);width:100%;max-width:560px;max-height:92dvh;overflow-y:auto;border-radius:26px 26px 0 0;border:1px solid var(--line);border-bottom:none;padding:14px 18px calc(22px + env(safe-area-inset-bottom));animation:up .28s ease}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.grab{width:44px;height:5px;border-radius:99px;background:rgba(159,176,201,.4);margin:2px auto 14px}
+.sheet h3{margin:0 0 4px;font-size:20px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hist{border-left:2px solid var(--line);margin:14px 0 0 6px;padding-left:16px}
+.hist .ev{position:relative;padding:0 0 16px}
+.hist .ev::before{content:"";position:absolute;left:-22px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.hist .when{font-size:12px;color:var(--muted)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(104px + env(safe-area-inset-bottom));background:#10264a;border:1px solid var(--line);color:var(--text);padding:12px 18px;border-radius:14px;z-index:90;font-size:14px;font-weight:600;box-shadow:0 16px 40px rgba(0,0,0,.5);max-width:92vw;text-align:center}
+.code-box{font-size:26px;font-weight:800;letter-spacing:.14em;text-align:center;color:var(--gold2);background:rgba(212,175,55,.1);border:1.5px dashed var(--gold);border-radius:16px;padding:16px;margin:14px 0}
+.profile-photo{width:118px;height:118px;border-radius:50%;border:3px solid var(--gold);margin:8px auto;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;color:var(--gold2);background:linear-gradient(145deg,var(--navy2),#04070f);overflow:hidden}
+.profile-photo img{width:100%;height:100%;object-fit:cover}
+.row-btns{display:flex;gap:10px;margin-top:14px}.row-btns>*{flex:1}
+.list-item{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid rgba(159,176,201,.14);font-size:14px}
+.list-item:last-child{border-bottom:none}
+svg.chart{width:100%;height:auto;display:block}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:8px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:5px}
+.check{display:flex;align-items:center;gap:10px;margin:14px 0 4px;font-size:14px;color:var(--text);font-weight:600;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--gold);flex:0 0 auto}
+.loading{min-height:100dvh;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:15px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+<script>
+"use strict";
+var LS_KEY = "universo_agv_leads_v1";
+var STATUSES = ["Novo lead","Aguardando contato","Em negociação","Cotação enviada","Aguardando documentação","Fechado","Perdido"];
+var STATUS_COLORS = {"Novo lead":"#4da3ff","Aguardando contato":"#ffb020","Em negociação":"#b07bff","Cotação enviada":"#2dd4d4","Aguardando documentação":"#ff8a3d","Fechado":"#37d99a","Perdido":"#ff5a5a"};
+var ORIGINS = ["Rua","Indicação","Instagram","WhatsApp","Outros"];
+var PLANS = ["Básico","Flex","Premium"];
+var state = loadLocal();
+var volatileSessionUserId = null;
+var view = "inicio";
+var leadFilter = {q:"", status:"", date:""};
+
+function emptyState(){ return {users:[], sessionUserId:null, data:{}, lastEmail:"", keepConnected:true, updatedAt:0, deletedLeadIds:[]}; }
+function normalizeState(s){
+  if(!s || typeof s!=="object") return null;
+  if(!Array.isArray(s.users) || !s.data || typeof s.data!=="object") return null;
+  s.sessionUserId = s.sessionUserId || null;
+  s.lastEmail = s.lastEmail || "";
+  if(s.keepConnected===undefined) s.keepConnected = true;
+  s.updatedAt = Number(s.updatedAt)||0;
+  if(!Array.isArray(s.deletedLeadIds)) s.deletedLeadIds = [];
+  s.users.forEach(function(u){ if(u && !s.data[u.id]) s.data[u.id]={leads:[],interactions:[],goals:{leads:40,closures:10,plates:30,revenue:3000}}; });
+  return s;
+}
+function loadLocal(){
+  try{
+    var raw = localStorage.getItem(LS_KEY);
+    if(raw){ var parsed = normalizeState(JSON.parse(raw)); if(parsed) return parsed; }
+  }catch(e){}
+  return emptyState();
+}
+/* Fusão sem perda: une contas/leads/interações dos dois armazenamentos.
+   Exclusões explícitas ficam registradas em deletedLeadIds e não ressuscitam. */
+function mergeStates(a,b){
+  if(!a) return b; if(!b) return a;
+  var newer = (b.updatedAt||0) >= (a.updatedAt||0) ? b : a;
+  var older = newer===b ? a : b;
+  var out = emptyState();
+  out.updatedAt = Math.max(a.updatedAt||0, b.updatedAt||0);
+  out.keepConnected = newer.keepConnected!==false;
+  out.lastEmail = newer.lastEmail || older.lastEmail || "";
+  out.sessionUserId = newer.sessionUserId || older.sessionUserId || null;
+  var tomb = {};
+  (a.deletedLeadIds||[]).concat(b.deletedLeadIds||[]).forEach(function(id){ tomb[id]=1; });
+  out.deletedLeadIds = Object.keys(tomb);
+  var usersById = {}, usersByEmail = {};
+  [older,newer].forEach(function(st){
+    st.users.forEach(function(u){
+      if(!u || !u.id) return;
+      var prev = usersById[u.id] || (u.email? usersByEmail[u.email] : null);
+      if(prev){
+        /* mesma conta: fica a versão mais completa (foto/nome) do estado mais novo */
+        var mergedUser = Object.assign({}, prev, u);
+        if(!mergedUser.photo && prev.photo) mergedUser.photo = prev.photo;
+        usersById[prev.id] = mergedUser;
+        if(mergedUser.email) usersByEmail[mergedUser.email] = mergedUser;
+      }else{
+        usersById[u.id] = u;
+        if(u.email) usersByEmail[u.email] = u;
+      }
+    });
+  });
+  out.users = Object.keys(usersById).map(function(id){ return usersById[id]; });
+  out.users.forEach(function(u){
+    var leadsById = {}, intsById = {}, goals = null, lastBackupAt = 0;
+    [older,newer].forEach(function(st){
+      /* dados podem estar sob o id antigo da mesma conta (mesmo e-mail) */
+      Object.keys(st.data||{}).forEach(function(ownerId){
+        var owner = st.users.find(function(x){ return x.id===ownerId; });
+        if(ownerId!==u.id && !(owner && owner.email && owner.email===u.email)) return;
+        var d = st.data[ownerId] || {};
+        (d.leads||[]).forEach(function(l){
+          if(!l || !l.id || tomb[l.id]) return;
+          var prev = leadsById[l.id];
+          if(!prev || (l.updatedAt||0) >= (prev.updatedAt||0)) leadsById[l.id] = l;
+        });
+        (d.interactions||[]).forEach(function(x){ if(x && x.id) intsById[x.id]=x; });
+        if(d.goals) goals = d.goals;
+        if(d.lastBackupAt) lastBackupAt = Math.max(lastBackupAt, d.lastBackupAt);
+      });
+    });
+    out.data[u.id] = {
+      leads:Object.keys(leadsById).map(function(id){return leadsById[id];}),
+      interactions:Object.keys(intsById).map(function(id){return intsById[id];})
+        .sort(function(x,y){return String(y.at||"").localeCompare(String(x.at||"")); }),
+      goals:goals||{leads:40,closures:10,plates:30,revenue:3000},
+      lastBackupAt:lastBackupAt||undefined
+    };
+  });
+  if(out.sessionUserId && !out.users.some(function(u){return u.id===out.sessionUserId;})) out.sessionUserId=null;
+  if(!out.lastEmail && out.users.length) out.lastEmail = out.users[out.users.length-1].email||"";
+  return out;
+}
+/* IndexedDB: armazenamento principal/espelho, sobrevive onde o localStorage é particionado */
+var idbPromise = null;
+function idbOpen(){
+  if(idbPromise) return idbPromise;
+  idbPromise = new Promise(function(resolve){
+    try{
+      if(typeof indexedDB==="undefined" || !indexedDB){ resolve(null); return; }
+      var req = indexedDB.open("universo-agv-leads-db",1);
+      req.onupgradeneeded = function(){ try{ req.result.createObjectStore("kv"); }catch(e){} };
+      req.onsuccess = function(){ resolve(req.result); };
+      req.onerror = function(){ resolve(null); };
+      req.onblocked = function(){ resolve(null); };
+    }catch(e){ resolve(null); }
+  });
+  return idbPromise;
+}
+function idbGet(){
+  return idbOpen().then(function(db){
+    if(!db) return null;
+    return new Promise(function(resolve){
+      try{
+        var req = db.transaction("kv","readonly").objectStore("kv").get(LS_KEY);
+        req.onsuccess = function(){ resolve(normalizeState(req.result)); };
+        req.onerror = function(){ resolve(null); };
+      }catch(e){ resolve(null); }
+    });
+  });
+}
+function idbPut(snapshot){
+  return idbOpen().then(function(db){
+    if(!db) return false;
+    return new Promise(function(resolve){
+      try{
+        var tx = db.transaction("kv","readwrite");
+        tx.objectStore("kv").put(snapshot, LS_KEY);
+        tx.oncomplete = function(){ resolve(true); };
+        tx.onerror = function(){ resolve(false); };
+        tx.onabort = function(){ resolve(false); };
+      }catch(e){ resolve(false); }
+    });
+  });
+}
+var saveWarned = false;
+function persist(bump){
+  if(bump) state.updatedAt = Date.now();
+  var snapshot;
+  try{ snapshot = JSON.parse(JSON.stringify(state)); }catch(e){ snapshot = state; }
+  var lsOk = false;
+  try{
+    localStorage.setItem(LS_KEY, JSON.stringify(snapshot));
+    lsOk = !!localStorage.getItem(LS_KEY);
+  }catch(e){ lsOk = false; }
+  idbPut(snapshot).then(function(idbOk){
+    if(!lsOk && !idbOk && !saveWarned){
+      saveWarned = true;
+      toast("⚠️ Não consegui salvar neste aparelho. Faça um backup em Relatórios.");
+    }
+  });
+}
+function save(){ persist(true); }
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,9); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function $(id){ return document.getElementById(id); }
+function todayISO(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function fmtDate(iso){
+  if(!iso) return "—";
+  var p = String(iso).slice(0,10).split("-");
+  if(p.length!==3) return esc(iso);
+  return p[2]+"/"+p[1]+"/"+p[0];
+}
+function money(v){
+  var n = Number(v)||0;
+  return n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+}
+function digits(s){ return String(s||"").replace(/\D/g,""); }
+function maskPhone(v){
+  var d = digits(v).slice(0,11);
+  if(d.length<=2) return d.length? "("+d : "";
+  if(d.length<=6) return "("+d.slice(0,2)+") "+d.slice(2);
+  if(d.length<=10) return "("+d.slice(0,2)+") "+d.slice(2,6)+"-"+d.slice(6);
+  return "("+d.slice(0,2)+") "+d.slice(2,7)+"-"+d.slice(7);
+}
+function initials(name){
+  var p = String(name||"?").trim().split(/\s+/);
+  return ((p[0]||"?")[0] + (p.length>1 ? p[p.length-1][0] : "")).toUpperCase();
+}
+function toast(msg){
+  var r = $("toast-root");
+  r.innerHTML = '<div class="toast">'+esc(msg)+'</div>';
+  setTimeout(function(){ r.innerHTML=""; }, 3200);
+}
+/* SHA-256 em JavaScript puro: o mesmo hash em qualquer contexto
+   (https, file://, tela inicial), sem depender de crypto.subtle.
+   Contas criadas com crypto.subtle continuam entrando, pois o resultado é idêntico. */
+function sha256Hex(ascii){
+  function rr(v,a){ return (v>>>a)|(v<<(32-a)); }
+  var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  var H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  var bytes=[];
+  var utf8=unescape(encodeURIComponent(String(ascii)));
+  for(var i=0;i<utf8.length;i++) bytes.push(utf8.charCodeAt(i));
+  var bitLen=bytes.length*8;
+  bytes.push(0x80);
+  while(bytes.length%64!==56) bytes.push(0);
+  /* comprimento de 64 bits (entradas curtas: parte alta zero) */
+  for(var j=7;j>=0;j--) bytes.push(Math.floor(bitLen/Math.pow(2,j*8))%256);
+  var w=new Array(64);
+  for(var block=0;block<bytes.length;block+=64){
+    var t;
+    for(t=0;t<16;t++) w[t]=(bytes[block+t*4]<<24)|(bytes[block+t*4+1]<<16)|(bytes[block+t*4+2]<<8)|bytes[block+t*4+3];
+    for(t=16;t<64;t++){
+      var s0=rr(w[t-15],7)^rr(w[t-15],18)^(w[t-15]>>>3);
+      var s1=rr(w[t-2],17)^rr(w[t-2],19)^(w[t-2]>>>10);
+      w[t]=(w[t-16]+s0+w[t-7]+s1)|0;
+    }
+    var a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+    for(t=0;t<64;t++){
+      var S1=rr(e,6)^rr(e,11)^rr(e,25);
+      var ch=(e&f)^(~e&g);
+      var temp1=(h+S1+ch+K[t]+w[t])|0;
+      var S0=rr(a,2)^rr(a,13)^rr(a,22);
+      var maj=(a&b)^(a&c)^(b&c);
+      var temp2=(S0+maj)|0;
+      h=g;g=f;f=e;e=(d+temp1)|0;d=c;c=b;b=a;a=(temp1+temp2)|0;
+    }
+    H[0]=(H[0]+a)|0;H[1]=(H[1]+b)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;
+    H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0;
+  }
+  return H.map(function(x){ return (x>>>0).toString(16).padStart(8,"0"); }).join("");
+}
+async function hashText(text){ return sha256Hex(text); }
+function currentUser(){
+  var id = volatileSessionUserId || state.sessionUserId;
+  return state.users.find(function(u){ return u.id===id; }) || null;
+}
+function startSession(user, keep){
+  state.lastEmail = user.email;
+  state.keepConnected = keep!==false;
+  if(state.keepConnected){ state.sessionUserId = user.id; volatileSessionUserId = null; }
+  else { state.sessionUserId = null; volatileSessionUserId = user.id; }
+}
+function userData(){
+  var u = currentUser();
+  if(!u) return null;
+  if(!state.data[u.id]) state.data[u.id] = {leads:[], interactions:[], goals:{leads:40, closures:10, plates:30, revenue:3000}};
+  var d = state.data[u.id];
+  if(!d.leads) d.leads=[]; if(!d.interactions) d.interactions=[];
+  if(!d.goals) d.goals={leads:40,closures:10,plates:30,revenue:3000};
+  return d;
+}
+function genRecovery(){
+  var chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789", out="";
+  for(var i=0;i<8;i++){ if(i===4) out+="-"; out+=chars[Math.floor(Math.random()*chars.length)]; }
+  return out;
+}
+
+/* ---------- Auth ---------- */
+var authMode = state.users.length? "login" : "register";
+function renderAuth(){
+  var forms = {
+    login:
+      (state.users.length? '<div class="notice" style="margin:0 0 14px">👋 Conta encontrada neste aparelho: <b>'+esc(state.lastEmail||state.users[state.users.length-1].email)+'</b>. É só entrar com sua senha — seus leads estão guardados.</div>' : "")
+      +'<label>Gmail</label><input id="a-email" type="email" autocomplete="email" placeholder="seuemail@gmail.com" inputmode="email" value="'+esc(state.lastEmail||"")+'">'
+      +'<label>Senha</label><input id="a-pass" type="password" autocomplete="current-password" placeholder="Sua senha">'
+      +'<label class="check"><input type="checkbox" id="a-keep" '+(state.keepConnected===false?"":"checked")+'> Manter conectado neste aparelho</label>'
+      +'<div class="err" id="a-err"></div>'
+      +'<button class="btn" onclick="doLogin()">Entrar</button>'
+      +'<button class="link" onclick="setAuth(\'register\')">Ainda não tenho conta — criar conta</button>'
+      +'<button class="link" onclick="setAuth(\'recover\')">Esqueci minha senha</button>',
+    register:
+      '<label>Nome completo</label><input id="a-name" autocomplete="name" placeholder="Seu nome">'
+      +'<label>Gmail</label><input id="a-email" type="email" autocomplete="email" placeholder="seuemail@gmail.com" inputmode="email">'
+      +'<label>Crie uma senha</label><input id="a-pass" type="password" autocomplete="new-password" placeholder="Mínimo 6 caracteres">'
+      +'<div class="err" id="a-err"></div>'
+      +'<button class="btn" onclick="doRegister()">Criar minha conta</button>'
+      +'<button class="link" onclick="setAuth(\'login\')">Já tenho conta — entrar</button>',
+    recover:
+      '<label>Gmail da conta</label><input id="a-email" type="email" autocomplete="email" placeholder="seuemail@gmail.com" inputmode="email" value="'+esc(state.lastEmail||"")+'">'
+      +'<label>Código de recuperação</label><input id="a-code" placeholder="Ex.: ABCD-2345" autocapitalize="characters">'
+      +'<label>Nova senha</label><input id="a-pass" type="password" autocomplete="new-password" placeholder="Mínimo 6 caracteres">'
+      +'<div class="err" id="a-err"></div>'
+      +'<button class="btn" onclick="doRecover()">Definir nova senha</button>'
+      +'<button class="link" onclick="setAuth(\'login\')">Voltar para entrar</button>'
+  };
+  $("app").innerHTML =
+    '<div class="auth">'
+    +'<div class="logo"><span>A</span></div>'
+    +'<h1 class="title">Universo <em>AGV</em> Leads</h1>'
+    +'<p class="sub">Gerencie seus leads de proteção veicular<br>com profissionalismo e organização.</p>'
+    +'<div class="panel">'+forms[authMode]
+    +'<div class="notice">📱 <b>Versão independente:</b> sua conta e seus leads ficam salvos <b>neste aparelho</b> (armazenamento duplo, para não se perderem ao fechar), separados por conta. Nada é apagado sozinho: só você exclui, com confirmação. Cada consultor entra com o próprio Gmail e senha e só enxerga os próprios dados. Use o backup em Relatórios para guardar uma cópia.</div>'
+    +'</div></div>';
+}
+function setAuth(m){ authMode=m; renderAuth(); }
+function authErr(msg){ var e=$("a-err"); if(e) e.textContent=msg; }
+async function doRegister(){
+  var name=$("a-name").value.trim(), email=$("a-email").value.trim().toLowerCase(), pass=$("a-pass").value;
+  if(name.length<2) return authErr("Informe seu nome.");
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return authErr("Informe um Gmail válido.");
+  if(pass.length<6) return authErr("A senha precisa de pelo menos 6 caracteres.");
+  if(state.users.some(function(u){return u.email===email;})){
+    state.lastEmail=email; persist(false); authMode="login"; renderAuth();
+    return authErr("Essa conta já existe neste aparelho. Entre com sua senha — seus dados estão guardados.");
+  }
+  var salt=uid(), code=genRecovery();
+  var user={id:uid(), name:name, email:email, salt:salt,
+    passHash:await hashText(salt+"|"+pass),
+    recoveryHash:await hashText(salt+"|rec|"+code.replace("-","")),
+    photo:null, createdAt:new Date().toISOString()};
+  state.users.push(user);
+  state.data[user.id]={leads:[],interactions:[],goals:{leads:40,closures:10,plates:30,revenue:3000}};
+  startSession(user,true);
+  save(); view="inicio"; render();
+  openModal('<h3>Conta criada! 🎉</h3><p class="muted">Guarde seu código de recuperação. É com ele que você redefine a senha se esquecer — ele não aparece de novo.</p>'
+    +'<div class="code-box">'+esc(code)+'</div>'
+    +'<button class="btn" onclick="closeModal()">Guardei meu código</button>');
+}
+async function doLogin(){
+  var email=$("a-email").value.trim().toLowerCase(), pass=$("a-pass").value;
+  var user=state.users.find(function(u){return u.email===email;});
+  if(!user) return authErr("Gmail ou senha incorretos.");
+  var h=await hashText(user.salt+"|"+pass);
+  if(h!==user.passHash) return authErr("Gmail ou senha incorretos.");
+  var keepEl=$("a-keep");
+  startSession(user, keepEl? keepEl.checked : true);
+  save(); view="inicio"; render();
+  toast("Bem-vindo(a), "+user.name.split(" ")[0]+"! 👋");
+}
+async function doRecover(){
+  var email=$("a-email").value.trim().toLowerCase(), code=$("a-code").value.trim().toUpperCase().replace("-",""), pass=$("a-pass").value;
+  var user=state.users.find(function(u){return u.email===email;});
+  if(!user) return authErr("Não encontramos essa conta neste aparelho.");
+  if(pass.length<6) return authErr("A nova senha precisa de pelo menos 6 caracteres.");
+  var h=await hashText(user.salt+"|rec|"+code);
+  if(h!==user.recoveryHash) return authErr("Código de recuperação incorreto.");
+  user.passHash=await hashText(user.salt+"|"+pass);
+  var newCode=genRecovery();
+  user.recoveryHash=await hashText(user.salt+"|rec|"+newCode.replace("-",""));
+  startSession(user,true); save(); view="inicio"; render();
+  openModal('<h3>Senha redefinida ✅</h3><p class="muted">Guarde seu novo código de recuperação:</p>'
+    +'<div class="code-box">'+esc(newCode)+'</div>'
+    +'<button class="btn" onclick="closeModal()">Guardei meu código</button>');
+}
+function doLogout(){
+  var u=currentUser();
+  if(u) state.lastEmail=u.email;
+  state.sessionUserId=null; volatileSessionUserId=null;
+  save(); authMode="login"; render();
+}
+
+/* ---------- Modal helpers ---------- */
+function openModal(html){
+  $("modal-root").innerHTML='<div class="overlay" onclick="if(event.target===this)closeModal()"><div class="sheet"><div class="grab"></div>'+html+'</div></div>';
+}
+function closeModal(){ $("modal-root").innerHTML=""; }
+var confirmCb=null;
+function confirmBox(title,msg,btnLabel,cb){
+  confirmCb=cb;
+  openModal('<h3>'+esc(title)+'</h3><p class="muted" style="line-height:1.6">'+esc(msg)+'</p>'
+    +'<div class="row-btns"><button class="btn ghost" onclick="closeModal()">Cancelar</button>'
+    +'<button class="btn danger" onclick="runConfirm()">'+esc(btnLabel)+'</button></div>');
+}
+function runConfirm(){ var cb=confirmCb; confirmCb=null; closeModal(); if(cb) cb(); }
+
+/* ---------- Metrics ---------- */
+function metrics(){
+  var d=userData(), leads=d.leads, now=new Date(), ym=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");
+  var closed=leads.filter(function(l){return l.status==="Fechado";});
+  var plates={}; leads.forEach(function(l){ if(l.plate) plates[l.plate.toUpperCase()]=1; });
+  return {
+    total:leads.length,
+    plates:Object.keys(plates).length,
+    negotiating:leads.filter(function(l){return ["Em negociação","Cotação enviada","Aguardando documentação"].indexOf(l.status)>=0;}).length,
+    closed:closed.length,
+    lost:leads.filter(function(l){return l.status==="Perdido";}).length,
+    conversion:leads.length? Math.round(closed.length/leads.length*100):0,
+    closuresMonth:closed.filter(function(l){return (l.closedAt||"").slice(0,7)===ym;}).length,
+    monthlyFees:closed.reduce(function(s,l){return s+(Number(l.fee)||0);},0),
+    leadsMonth:leads.filter(function(l){return (l.capturedAt||"").slice(0,7)===ym;}).length,
+    platesMonth:leads.filter(function(l){return l.plate && (l.capturedAt||"").slice(0,7)===ym;}).length,
+    revenueMonth:closed.filter(function(l){return (l.closedAt||"").slice(0,7)===ym;}).reduce(function(s,l){return s+(Number(l.fee)||0);},0)
+  };
+}
+function pendingFollowCount(){
+  var d=userData(), t=todayISO();
+  return d.leads.filter(function(l){
+    return l.nextContact && l.nextContact<=t && l.status!=="Fechado" && l.status!=="Perdido";
+  }).length;
+}
+function badge(status){
+  var c=STATUS_COLORS[status]||"#9fb0c9";
+  return '<span class="badge" style="background:'+c+'22;color:'+c+'"><i></i>'+esc(status)+'</span>';
+}
+function avatarHtml(user,size){
+  if(user.photo) return '<img src="'+user.photo+'" alt="">';
+  return esc(initials(user.name));
+}
+function leadCard(l,extra){
+  var d=digits(l.phone);
+  var waNum=d.length<=11? "55"+d : d;
+  var msg=encodeURIComponent("Olá, "+(l.name||"").split(" ")[0]+"! Aqui é da Universo AGV. Tudo bem? Quero falar sobre a proteção do seu veículo"+(l.model? " ("+l.model+")":"")+". Podemos conversar?");
+  var meta=[];
+  if(l.plate) meta.push('<span class="plate">'+esc(l.plate.toUpperCase())+'</span>');
+  var veh=[l.model,l.year].filter(Boolean).join(" ");
+  if(veh) meta.push(esc(veh));
+  if(l.city) meta.push("📍 "+esc(l.city));
+  if(l.fee) meta.push(money(l.fee)+"/mês");
+  return '<div class="lead"><div class="lead-head">'
+    +'<button class="info" onclick="openDetail(\''+l.id+'\')"><div class="name">'+esc(l.name)+'</div>'
+    +'<div class="meta">'+meta.join(" · ")+(l.phone? "<br>📱 "+esc(maskPhone(l.phone)):"")+(extra||"")+'</div></button>'
+    +badge(l.status)+'</div>'
+    +'<div class="actions">'
+    +(d? '<a class="act wa" href="https://wa.me/'+waNum+'?text='+msg+'" target="_blank" rel="noopener">💬 WhatsApp</a>'
+        +'<a class="act call" href="tel:+'+waNum+'">📞 Ligar</a>' : "")
+    +'<button class="act edit" onclick="openLeadForm(\''+l.id+'\')">✏️ Editar</button>'
+    +'</div></div>';
+}
+function chartSvg(){
+  var d=userData(), months=[], now=new Date();
+  for(var i=5;i>=0;i--){
+    var dt=new Date(now.getFullYear(),now.getMonth()-i,1);
+    var ym=dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0");
+    months.push({label:dt.toLocaleDateString("pt-BR",{month:"short"}).replace(".",""),
+      cap:d.leads.filter(function(l){return (l.capturedAt||"").slice(0,7)===ym;}).length,
+      clo:d.leads.filter(function(l){return l.status==="Fechado" && (l.closedAt||"").slice(0,7)===ym;}).length});
+  }
+  var max=1; months.forEach(function(m){ max=Math.max(max,m.cap,m.clo); });
+  var W=520,H=190,base=155,bw=26,gap=(W-40)/6;
+  var s='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Gráfico de captações e fechamentos">';
+  s+='<line x1="14" y1="'+base+'" x2="'+(W-10)+'" y2="'+base+'" stroke="rgba(159,176,201,.35)"/>';
+  months.forEach(function(m,idx){
+    var x=24+idx*gap, h1=Math.round(m.cap/max*118), h2=Math.round(m.clo/max*118);
+    s+='<rect x="'+x+'" y="'+(base-h1)+'" width="'+bw+'" height="'+h1+'" rx="6" fill="#2b5ea8"/>';
+    s+='<rect x="'+(x+bw+5)+'" y="'+(base-h2)+'" width="'+bw+'" height="'+h2+'" rx="6" fill="#d4af37"/>';
+    if(m.cap) s+='<text x="'+(x+bw/2)+'" y="'+(base-h1-6)+'" fill="#9fb0c9" font-size="13" text-anchor="middle">'+m.cap+'</text>';
+    if(m.clo) s+='<text x="'+(x+bw+5+bw/2)+'" y="'+(base-h2-6)+'" fill="#f5d67b" font-size="13" text-anchor="middle">'+m.clo+'</text>';
+    s+='<text x="'+(x+bw+2)+'" y="'+(base+24)+'" fill="#9fb0c9" font-size="13" text-anchor="middle">'+esc(m.label)+'</text>';
+  });
+  s+='</svg><div class="legend"><span><i style="background:#2b5ea8"></i>Captações</span><span><i style="background:#d4af37"></i>Fechamentos</span></div>';
+  return s;
+}
+function goalBar(label,current,target,fmt){
+  var pct=target>0? Math.min(100,Math.round(current/target*100)):0;
+  return '<div style="margin:14px 0"><div class="goal-head"><span>'+esc(label)+'</span><b>'+fmt(current)+' de '+fmt(target)+' · '+pct+'%</b></div>'
+    +'<div class="progress"><i style="width:'+pct+'%"></i></div></div>';
+}
+function goalsHtml(){
+  var d=userData(), m=metrics(), g=d.goals;
+  var num=function(v){return String(v);};
+  return goalBar("🎯 Novos leads no mês",m.leadsMonth,g.leads,num)
+    +goalBar("🏆 Fechamentos no mês",m.closuresMonth,g.closures,num)
+    +goalBar("🚗 Placas captadas no mês",m.platesMonth,g.plates,num)
+    +goalBar("💰 Recorrência fechada no mês",m.revenueMonth,g.revenue,money);
+}
+
+/* ---------- Views ---------- */
+function viewInicio(){
+  var m=metrics(), d=userData();
+  var funnel=STATUSES.map(function(st){
+    var n=d.leads.filter(function(l){return l.status===st;}).length;
+    var pct=m.total? Math.round(n/m.total*100):0;
+    return '<div class="funnel-row"><span class="nm">'+esc(st)+'</span><div class="bar"><i style="width:'+pct+'%;background:'+STATUS_COLORS[st]+'"></i></div><b>'+n+'</b></div>';
+  }).join("");
+  return '<button class="btn big-new" onclick="openLeadForm()">+ NOVO LEAD</button>'
+    +'<h2 class="sec">Painel <span>geral</span></h2>'
+    +'<div class="grid">'
+    +'<div class="card"><div class="k">Total de leads</div><div class="v">'+m.total+'</div></div>'
+    +'<div class="card"><div class="k">Placas captadas</div><div class="v">'+m.plates+'</div></div>'
+    +'<div class="card"><div class="k">Em negociação</div><div class="v">'+m.negotiating+'</div></div>'
+    +'<div class="card"><div class="k">Clientes fechados</div><div class="v gold">'+m.closed+'</div></div>'
+    +'<div class="card"><div class="k">Leads perdidos</div><div class="v">'+m.lost+'</div></div>'
+    +'<div class="card"><div class="k">Taxa de conversão</div><div class="v gold">'+m.conversion+'%</div></div>'
+    +'<div class="card"><div class="k">Fechamentos no mês</div><div class="v">'+m.closuresMonth+'</div></div>'
+    +'<div class="card"><div class="k">Mensalidades fechadas</div><div class="v gold" style="font-size:22px;padding-top:6px">'+money(m.monthlyFees)+'</div></div>'
+    +'</div>'
+    +'<h2 class="sec">Captações × <span>fechamentos</span></h2><div class="card wide">'+chartSvg()+'</div>'
+    +'<h2 class="sec">Funil por <span>status</span></h2><div class="card wide">'+funnel+'</div>'
+    +'<h2 class="sec">Metas do <span>mês</span></h2><div class="card wide">'+goalsHtml()
+    +'<button class="btn ghost" style="margin-top:10px" onclick="openGoals()">Editar metas</button></div>';
+}
+function viewLeads(){
+  var d=userData();
+  var opts='<option value="">Todos os status</option>'+STATUSES.map(function(s){
+    return '<option '+(leadFilter.status===s?"selected":"")+'>'+esc(s)+'</option>';
+  }).join("");
+  var q=leadFilter.q.toLowerCase(), qd=digits(leadFilter.q);
+  var list=d.leads.filter(function(l){
+    if(leadFilter.status && l.status!==leadFilter.status) return false;
+    if(leadFilter.date && (l.capturedAt||"").slice(0,10)!==leadFilter.date) return false;
+    if(q){
+      var hit=(l.name||"").toLowerCase().indexOf(q)>=0
+        || (l.plate||"").toLowerCase().replace("-","").indexOf(q.replace("-",""))>=0
+        || (qd && digits(l.phone).indexOf(qd)>=0);
+      if(!hit) return false;
+    }
+    return true;
+  }).sort(function(a,b){return String(b.capturedAt||"").localeCompare(String(a.capturedAt||""));});
+  return '<h2 class="sec" style="margin-top:4px">Meus <span>leads</span> <span class="muted">('+list.length+' de '+d.leads.length+')</span></h2>'
+    +'<input id="f-q" placeholder="🔍 Buscar por nome, placa ou telefone" value="'+esc(leadFilter.q)+'" oninput="leadFilter.q=this.value;refreshLeads()">'
+    +'<div class="filters"><select onchange="leadFilter.status=this.value;render()">'+opts+'</select>'
+    +'<input type="date" value="'+esc(leadFilter.date)+'" onchange="leadFilter.date=this.value;render()" aria-label="Filtrar por data de captação"></div>'
+    +'<div id="leads-list">'
+    +(list.length? list.map(function(l){return leadCard(l);}).join("")
+      : '<div class="empty"><span class="ic">🗂️</span>'+(d.leads.length? "Nenhum lead encontrado com esses filtros." : "Nenhum lead cadastrado ainda.<br>Toque no botão <b>+</b> e cadastre o primeiro em segundos.")+'</div>')
+    +'</div>';
+}
+function refreshLeads(){
+  var pos=$("f-q")? $("f-q").selectionStart : null;
+  render();
+  var el=$("f-q"); if(el){ el.focus(); if(pos!=null) try{el.setSelectionRange(pos,pos);}catch(e){} }
+}
+function viewFollow(){
+  var d=userData(), t=todayISO();
+  var active=d.leads.filter(function(l){return l.status!=="Fechado" && l.status!=="Perdido";});
+  var groups=[
+    {title:"🔴 Atrasados", items:active.filter(function(l){return l.nextContact && l.nextContact<t;})},
+    {title:"🟡 Retorno hoje", items:active.filter(function(l){return l.nextContact===t;})},
+    {title:"🟢 Próximos retornos", items:active.filter(function(l){return l.nextContact && l.nextContact>t;})},
+    {title:"⚪ Sem agendamento", items:active.filter(function(l){return !l.nextContact;})}
+  ];
+  var html='<h2 class="sec" style="margin-top:4px">Follow-<span>up</span></h2>'
+    +'<p class="muted">Quem precisa de ligação ou mensagem, na ordem certa. Toque num lead para registrar a conversa.</p>';
+  groups.forEach(function(g){
+    html+='<h2 class="sec" style="font-size:16px">'+g.title+' <span class="muted">('+g.items.length+')</span></h2>';
+    if(!g.items.length){ html+='<p class="muted">Nada por aqui. 👌</p>'; return; }
+    html+=g.items.sort(function(a,b){return String(a.nextContact||"9999").localeCompare(String(b.nextContact||"9999"));})
+      .map(function(l){
+        var extra="<br>🕐 Último contato: "+fmtDate(l.lastContact)+" · Próximo: <b>"+fmtDate(l.nextContact)+"</b>";
+        if(l.notes) extra+="<br>📝 "+esc(l.notes);
+        return leadCard(l,extra);
+      }).join("");
+  });
+  return html;
+}
+function viewRelatorios(){
+  var d=userData(), m=metrics(), user=currentUser();
+  var closed=d.leads.filter(function(l){return l.status==="Fechado";})
+    .sort(function(a,b){return String(b.closedAt||"").localeCompare(String(a.closedAt||""));});
+  var rows=closed.map(function(l){
+    return '<div class="list-item"><span><b>'+esc(l.name)+'</b><br><span class="muted">'
+      +(l.plate? '<span class="plate">'+esc(l.plate.toUpperCase())+'</span> ':"")
+      +esc([l.model,l.year].filter(Boolean).join(" "))+' · Plano '+esc(l.plan||"—")
+      +'<br>Fechado em '+fmtDate(l.closedAt)+' · Origem: '+esc(l.origin||"—")+'</span></span>'
+      +'<b style="color:var(--gold2)">'+money(l.fee)+'</b></div>';
+  }).join("");
+  return '<h2 class="sec" style="margin-top:4px">Clientes <span>fechados</span></h2>'
+    +'<div class="grid"><div class="card"><div class="k">Placas conquistadas</div><div class="v gold">'+closed.length+'</div></div>'
+    +'<div class="card"><div class="k">Total de mensalidades</div><div class="v gold" style="font-size:22px;padding-top:6px">'+money(m.monthlyFees)+'</div></div></div>'
+    +'<div class="card wide" style="margin-top:12px">'
+    +(rows || '<div class="empty"><span class="ic">🏆</span>Nenhum cliente fechado ainda.<br>Quando fechar o primeiro, ele aparece aqui.</div>')
+    +'</div>'
+    +'<h2 class="sec">Metas <span>comerciais</span></h2><div class="card wide">'+goalsHtml()
+    +'<button class="btn ghost" style="margin-top:10px" onclick="openGoals()">Editar metas</button></div>'
+    +'<h2 class="sec">Exportar e <span>backup</span></h2><div class="card wide">'
+    +'<button class="btn ghost" onclick="exportCSV()">📊 Exportar leads em CSV (Excel)</button>'
+    +'<div class="row-btns"><button class="btn ghost" onclick="exportBackup()">💾 Backup (JSON)</button>'
+    +'<button class="btn ghost" onclick="document.getElementById(\'restore-file\').click()">♻️ Restaurar</button></div>'
+    +'<input type="file" id="restore-file" accept=".json,application/json" class="hidden" style="display:none" onchange="importBackup(this)">'
+    +'<p class="muted" style="line-height:1.6">Os dados ficam neste aparelho e são salvos na hora, a cada alteração. '
+    +(d.lastBackupAt? "Último backup: "+fmtDate(new Date(d.lastBackupAt).toISOString())+". " : "<b>Você ainda não fez backup.</b> ")
+    +((!d.lastBackupAt || Date.now()-d.lastBackupAt>7*24*3600*1000)? "Vale gerar um backup agora e guardar num lugar seguro, para não perder nada ao trocar de celular." : "Guarde o backup num lugar seguro.")
+    +'</p></div>'
+    +'<h2 class="sec">Minha <span>conta</span></h2><div class="card wide">'
+    +'<div style="display:flex;align-items:center;gap:14px"><button class="avatar" style="width:64px;height:64px;font-size:20px" onclick="openProfile()">'+avatarHtml(user)+(user.photo?"":'<span class="cam">📷</span>')+'</button>'
+    +'<div><b>'+esc(user.name)+'</b><br><span class="muted">'+esc(user.email)+'</span><br><span class="muted">Toque na foto para adicionar ou trocar</span></div></div>'
+    +'<div class="row-btns"><button class="btn ghost" onclick="openProfile()">👤 Meu perfil</button>'
+    +'<button class="btn ghost" onclick="openChangePass()">🔑 Trocar senha</button></div>'
+    +'<button class="btn danger" style="margin-top:10px" onclick="doLogout()">Sair da conta</button></div>';
+}
+function render(){
+  var user=currentUser();
+  if(!user){ renderAuth(); return; }
+  var views={inicio:viewInicio, leads:viewLeads, follow:viewFollow, relatorios:viewRelatorios};
+  var pending=pendingFollowCount();
+  function navBtn(id,icon,label){
+    return '<button class="'+(view===id?"on":"")+'" onclick="go(\''+id+'\')"><span class="ic">'+icon+'</span>'+label
+      +(id==="follow" && pending? '<span class="count-dot">'+pending+'</span>':"")+'</button>';
+  }
+  $("app").innerHTML='<div class="wrap">'
+    +'<header class="top"><button class="avatar" onclick="openProfile()" aria-label="Meu perfil">'+avatarHtml(user)+(user.photo?"":'<span class="cam">📷</span>')+'</button>'
+    +'<div class="hello"><small>Olá, consultor(a) 👋</small><strong>'+esc(user.name)+'</strong></div>'
+    +'<div class="brand"><b>UNIVERSO AGV</b><small>Leads</small></div></header>'
+    +(views[view]||viewInicio)()
+    +'</div>'
+    +'<nav class="bottom"><div class="row">'
+    +navBtn("inicio","🏠","Início")+navBtn("leads","👥","Leads")
+    +'<div class="fabwrap"><button class="fab" onclick="openLeadForm()" aria-label="Cadastrar lead">+</button><small>Cadastrar</small></div>'
+    +navBtn("follow","🔔","Follow-up")+navBtn("relatorios","📊","Relatórios")
+    +'</div></nav>';
+  window.scrollTo(0,0);
+}
+function go(v){ view=v; render(); }
+
+/* ---------- Lead form ---------- */
+function options(list,sel){
+  return list.map(function(o){return '<option '+(o===sel?"selected":"")+'>'+esc(o)+'</option>';}).join("");
+}
+function openLeadForm(id){
+  var d=userData();
+  var l=id? d.leads.find(function(x){return x.id===id;}) : null;
+  if(id && !l) return;
+  l=l||{name:"",phone:"",plate:"",model:"",year:"",city:"",capturedAt:todayISO(),origin:"Rua",plan:"Flex",fee:"",status:"Novo lead",notes:"",nextContact:""};
+  openModal('<h3>'+(id?"Editar lead":"Novo lead")+'</h3><p class="muted">Preencha em segundos. Só o nome é obrigatório.</p>'
+    +'<label>Nome completo *</label><input id="l-name" value="'+esc(l.name)+'" placeholder="Nome do interessado" autocomplete="off">'
+    +'<label>Telefone / WhatsApp</label><input id="l-phone" value="'+esc(maskPhone(l.phone))+'" placeholder="(61) 99999-9999" inputmode="tel" oninput="this.value=maskPhone(this.value)">'
+    +'<div class="two"><div><label>Placa</label><input id="l-plate" value="'+esc(l.plate)+'" placeholder="ABC1D23" autocapitalize="characters" style="text-transform:uppercase"></div>'
+    +'<div><label>Ano</label><input id="l-year" value="'+esc(l.year)+'" placeholder="2022" inputmode="numeric" maxlength="4"></div></div>'
+    +'<label>Modelo do veículo</label><input id="l-model" value="'+esc(l.model)+'" placeholder="Ex.: Onix, HB20, Corolla">'
+    +'<div class="two"><div><label>Cidade</label><input id="l-city" value="'+esc(l.city)+'" placeholder="Cidade"></div>'
+    +'<div><label>Data da captação</label><input id="l-date" type="date" value="'+esc((l.capturedAt||todayISO()).slice(0,10))+'"></div></div>'
+    +'<div class="two"><div><label>Origem</label><select id="l-origin">'+options(ORIGINS,l.origin)+'</select></div>'
+    +'<div><label>Plano de interesse</label><select id="l-plan">'+options(PLANS,l.plan)+'</select></div></div>'
+    +'<div class="two"><div><label>Mensalidade (R$)</label><input id="l-fee" value="'+esc(l.fee)+'" placeholder="149,90" inputmode="decimal"></div>'
+    +'<div><label>Status</label><select id="l-status">'+options(STATUSES,l.status)+'</select></div></div>'
+    +'<label>Próximo contato (follow-up)</label><input id="l-next" type="date" value="'+esc(l.nextContact||"")+'">'
+    +'<label>Observações</label><textarea id="l-notes" rows="3" placeholder="Detalhes da conversa...">'+esc(l.notes)+'</textarea>'
+    +'<div class="err" id="l-err"></div>'
+    +'<button class="btn" onclick="saveLead(\''+(id||"")+'\')">'+(id?"Salvar alterações":"Cadastrar lead")+'</button>'
+    +(id? '<button class="btn danger" style="margin-top:10px" onclick="askDeleteLead(\''+id+'\')">🗑️ Excluir lead</button>':"")
+    +'<button class="link" onclick="closeModal()">Cancelar</button>');
+  setTimeout(function(){ var el=$("l-name"); if(el && !id) el.focus(); },350);
+}
+function parseFee(v){
+  v=String(v||"").trim().replace(/\./g,"").replace(",",".");
+  var n=parseFloat(v); return isNaN(n)? 0 : Math.round(n*100)/100;
+}
+function saveLead(id){
+  var name=$("l-name").value.trim();
+  if(!name){ $("l-err").textContent="Informe o nome do interessado."; return; }
+  var d=userData();
+  var data={
+    name:name,
+    phone:digits($("l-phone").value),
+    plate:$("l-plate").value.trim().toUpperCase(),
+    model:$("l-model").value.trim(),
+    year:$("l-year").value.trim(),
+    city:$("l-city").value.trim(),
+    capturedAt:$("l-date").value||todayISO(),
+    origin:$("l-origin").value,
+    plan:$("l-plan").value,
+    fee:parseFee($("l-fee").value),
+    status:$("l-status").value,
+    nextContact:$("l-next").value||"",
+    notes:$("l-notes").value.trim()
+  };
+  if(id){
+    var l=d.leads.find(function(x){return x.id===id;});
+    if(!l) return closeModal();
+    var oldStatus=l.status;
+    Object.assign(l,data); l.updatedAt=Date.now();
+    if(l.status==="Fechado" && !l.closedAt) l.closedAt=todayISO();
+    if(l.status!=="Fechado") l.closedAt=l.closedAt||"";
+    if(oldStatus!==l.status) addInteraction(l.id,"Status alterado de "+oldStatus+" para "+l.status+".","",true);
+    toast("Lead atualizado ✅");
+  }else{
+    data.id=uid(); data.updatedAt=Date.now(); data.lastContact=""; data.closedAt=data.status==="Fechado"? todayISO():"";
+    data.createdAt=new Date().toISOString();
+    d.leads.unshift(data);
+    addInteraction(data.id,"Lead cadastrado (origem: "+data.origin+").","",true);
+    toast("Lead cadastrado! 🎉");
+  }
+  save(); closeModal(); render();
+}
+function askDeleteLead(id){
+  var d=userData(), l=d.leads.find(function(x){return x.id===id;});
+  if(!l) return;
+  confirmBox("Excluir lead?","Tem certeza que quer excluir "+l.name+"? O histórico dele também será apagado. Essa ação não tem volta.","Excluir",function(){
+    if(state.deletedLeadIds.indexOf(id)<0) state.deletedLeadIds.push(id);
+    d.leads=d.leads.filter(function(x){return x.id!==id;});
+    d.interactions=d.interactions.filter(function(x){return x.leadId!==id;});
+    save(); render(); toast("Lead excluído.");
+  });
+}
+function addInteraction(leadId,text,nextContact,silent){
+  var d=userData();
+  d.interactions.unshift({id:uid(),leadId:leadId,text:text,at:new Date().toISOString()});
+  var l=d.leads.find(function(x){return x.id===leadId;});
+  if(l){
+    l.lastContact=todayISO();
+    if(nextContact) l.nextContact=nextContact;
+  }
+  if(!silent) save();
+}
+function openDetail(id){
+  var d=userData(), l=d.leads.find(function(x){return x.id===id;});
+  if(!l) return;
+  var hist=d.interactions.filter(function(x){return x.leadId===id;});
+  var info=[
+    ["Telefone", l.phone? maskPhone(l.phone):"—"],["Placa", l.plate||"—"],
+    ["Veículo", [l.model,l.year].filter(Boolean).join(" ")||"—"],["Cidade", l.city||"—"],
+    ["Captação", fmtDate(l.capturedAt)],["Origem", l.origin||"—"],
+    ["Plano", l.plan||"—"],["Mensalidade", l.fee? money(l.fee):"—"],
+    ["Último contato", fmtDate(l.lastContact)],["Próximo contato", fmtDate(l.nextContact)]
+  ].map(function(r){return '<div class="list-item"><span class="muted">'+r[0]+'</span><b>'+esc(r[1])+'</b></div>';}).join("");
+  openModal('<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><h3>'+esc(l.name)+'</h3>'+badge(l.status)+'</div>'
+    +info
+    +(l.notes? '<div class="notice">📝 '+esc(l.notes)+'</div>':"")
+    +'<div class="actions">'+leadCardActions(l)+'</div>'
+    +'<h3 style="margin-top:22px;font-size:17px">Registrar interação</h3>'
+    +'<label>O que aconteceu?</label><textarea id="i-text" rows="2" placeholder="Ex.: Liguei, pediu cotação do plano Flex..."></textarea>'
+    +'<div class="two"><div><label>Novo status (opcional)</label><select id="i-status"><option value="">Manter: '+esc(l.status)+'</option>'+options(STATUSES,"")+'</select></div>'
+    +'<div><label>Próximo contato</label><input id="i-next" type="date" value="'+esc(l.nextContact||"")+'"></div></div>'
+    +'<button class="btn" style="margin-top:14px" onclick="saveInteraction(\''+id+'\')">Salvar interação</button>'
+    +'<h3 style="margin-top:24px;font-size:17px">Histórico</h3>'
+    +(hist.length? '<div class="hist">'+hist.map(function(h){
+        var dt=new Date(h.at);
+        return '<div class="ev"><div class="when">'+dt.toLocaleDateString("pt-BR")+' às '+dt.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+'</div><div>'+esc(h.text)+'</div></div>';
+      }).join("")+'</div>'
+      : '<p class="muted">Nenhuma interação registrada ainda.</p>')
+    +'<button class="link" onclick="closeModal()">Fechar</button>');
+}
+function leadCardActions(l){
+  var d=digits(l.phone), waNum=d.length<=11? "55"+d:d;
+  var msg=encodeURIComponent("Olá, "+(l.name||"").split(" ")[0]+"! Aqui é da Universo AGV. Tudo bem? Quero falar sobre a proteção do seu veículo"+(l.model? " ("+l.model+")":"")+". Podemos conversar?");
+  return (d? '<a class="act wa" href="https://wa.me/'+waNum+'?text='+msg+'" target="_blank" rel="noopener">💬 WhatsApp</a><a class="act call" href="tel:+'+waNum+'">📞 Ligar</a>':"")
+    +'<button class="act edit" onclick="openLeadForm(\''+l.id+'\')">✏️ Editar</button>';
+}
+function saveInteraction(id){
+  var text=$("i-text").value.trim(), status=$("i-status").value, next=$("i-next").value;
+  var d=userData(), l=d.leads.find(function(x){return x.id===id;});
+  if(!l) return;
+  if(!text && !status && next===l.nextContact){ toast("Escreva o que aconteceu na conversa."); return; }
+  var parts=[];
+  if(text) parts.push(text);
+  if(status && status!==l.status){
+    parts.push("Status: "+l.status+" → "+status+".");
+    l.status=status;
+    if(status==="Fechado" && !l.closedAt) l.closedAt=todayISO();
+  }
+  if(next && next!==l.nextContact) parts.push("Próximo contato: "+fmtDate(next)+".");
+  addInteraction(id,parts.join(" ")||"Contato registrado.",next,false);
+  save(); render(); openDetail(id);
+  toast("Interação registrada ✅");
+}
+
+/* ---------- Profile ---------- */
+function openProfile(){
+  var user=currentUser(); if(!user) return;
+  openModal('<h3 style="text-align:center">Meu perfil</h3>'
+    +'<div class="profile-photo">'+(user.photo? '<img src="'+user.photo+'" alt="">':esc(initials(user.name)))+'</div>'
+    +'<p style="text-align:center;margin:6px 0 2px"><b>'+esc(user.name)+'</b><br><span class="muted">'+esc(user.email)+'</span></p>'
+    +'<p class="muted" style="text-align:center">'+(user.photo? "Toque em trocar para mudar sua foto.":"Toque na foto para adicionar a sua.")+'</p>'
+    +'<input type="file" id="photo-file" accept="image/*" style="display:none" onchange="onPhoto(this)">'
+    +'<button class="btn" onclick="document.getElementById(\'photo-file\').click()">📷 '+(user.photo?"Trocar foto":"Adicionar foto")+'</button>'
+    +(user.photo? '<button class="btn danger" style="margin-top:10px" onclick="removePhoto()">Remover foto</button>':"")
+    +'<label>Nome</label><input id="p-name" value="'+esc(user.name)+'">'
+    +'<button class="btn ghost" style="margin-top:12px" onclick="saveProfileName()">Salvar nome</button>'
+    +'<button class="link" onclick="closeModal()">Fechar</button>');
+}
+function onPhoto(input){
+  var file=input.files && input.files[0];
+  if(!file) return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    var img=new Image();
+    img.onload=function(){
+      var size=512, canvas=document.createElement("canvas");
+      canvas.width=size; canvas.height=size;
+      var ctx=canvas.getContext("2d");
+      var side=Math.min(img.width,img.height);
+      ctx.drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,size,size);
+      var user=currentUser();
+      user.photo=canvas.toDataURL("image/jpeg",0.85);
+      save(); render(); openProfile();
+      toast("Foto de perfil atualizada 📸");
+    };
+    img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+function removePhoto(){
+  confirmBox("Remover foto?","Sua foto de perfil será removida e voltam as iniciais do seu nome.","Remover",function(){
+    currentUser().photo=null; save(); render(); openProfile(); toast("Foto removida.");
+  });
+}
+function saveProfileName(){
+  var name=$("p-name").value.trim();
+  if(name.length<2){ toast("Informe seu nome."); return; }
+  currentUser().name=name; save(); render(); closeModal(); toast("Nome atualizado ✅");
+}
+function openChangePass(){
+  openModal('<h3>Trocar senha</h3>'
+    +'<label>Senha atual</label><input id="cp-old" type="password" autocomplete="current-password">'
+    +'<label>Nova senha</label><input id="cp-new" type="password" autocomplete="new-password" placeholder="Mínimo 6 caracteres">'
+    +'<div class="err" id="cp-err"></div>'
+    +'<button class="btn" onclick="doChangePass()">Salvar nova senha</button>'
+    +'<button class="link" onclick="closeModal()">Cancelar</button>');
+}
+async function doChangePass(){
+  var user=currentUser(), oldP=$("cp-old").value, newP=$("cp-new").value;
+  if(newP.length<6){ $("cp-err").textContent="A nova senha precisa de pelo menos 6 caracteres."; return; }
+  if(await hashText(user.salt+"|"+oldP)!==user.passHash){ $("cp-err").textContent="Senha atual incorreta."; return; }
+  user.passHash=await hashText(user.salt+"|"+newP);
+  save(); closeModal(); toast("Senha alterada ✅");
+}
+
+/* ---------- Goals ---------- */
+function openGoals(){
+  var g=userData().goals;
+  openModal('<h3>Metas mensais</h3><p class="muted">Defina suas metas e acompanhe as barras de progresso.</p>'
+    +'<label>Meta de novos leads no mês</label><input id="g-leads" type="number" inputmode="numeric" min="0" value="'+esc(g.leads)+'">'
+    +'<label>Meta de fechamentos no mês</label><input id="g-closures" type="number" inputmode="numeric" min="0" value="'+esc(g.closures)+'">'
+    +'<label>Meta de placas captadas no mês</label><input id="g-plates" type="number" inputmode="numeric" min="0" value="'+esc(g.plates)+'">'
+    +'<label>Meta de recorrência mensal (R$)</label><input id="g-revenue" inputmode="decimal" value="'+esc(g.revenue)+'">'
+    +'<button class="btn" style="margin-top:16px" onclick="saveGoals()">Salvar metas</button>'
+    +'<button class="link" onclick="closeModal()">Cancelar</button>');
+}
+function saveGoals(){
+  var g=userData().goals;
+  g.leads=Math.max(0,parseInt($("g-leads").value)||0);
+  g.closures=Math.max(0,parseInt($("g-closures").value)||0);
+  g.plates=Math.max(0,parseInt($("g-plates").value)||0);
+  g.revenue=parseFee($("g-revenue").value);
+  save(); closeModal(); render(); toast("Metas salvas 🎯");
+}
+
+/* ---------- Export / backup ---------- */
+function download(filename,content,type){
+  var blob=new Blob([content],{type:type});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");
+  a.href=url; a.download=filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},4000);
+}
+function csvCell(v){
+  v=String(v==null?"":v);
+  return '"'+v.replace(/"/g,'""')+'"';
+}
+function exportCSV(){
+  var d=userData();
+  var head=["Nome","Telefone","Placa","Modelo","Ano","Cidade","Data da captação","Origem","Plano","Mensalidade","Status","Último contato","Próximo contato","Data do fechamento","Observações"];
+  var lines=[head.map(csvCell).join(";")];
+  d.leads.forEach(function(l){
+    lines.push([l.name,maskPhone(l.phone),l.plate,l.model,l.year,l.city,fmtDate(l.capturedAt),l.origin,l.plan,
+      (Number(l.fee)||0).toFixed(2).replace(".",","),l.status,fmtDate(l.lastContact),fmtDate(l.nextContact),
+      l.closedAt? fmtDate(l.closedAt):"",l.notes].map(csvCell).join(";"));
+  });
+  download("universo-agv-leads.csv","\ufeff"+lines.join("\r\n"),"text/csv;charset=utf-8");
+  toast("CSV exportado 📊");
+}
+function exportBackup(){
+  var user=currentUser(), d=userData();
+  var payload={app:"universo-agv-leads",version:1,exportedAt:new Date().toISOString(),
+    account:{name:user.name,email:user.email},data:d};
+  download("backup-agv-leads-"+todayISO()+".json",JSON.stringify(payload,null,2),"application/json");
+  d.lastBackupAt=Date.now(); save(); render();
+  toast("Backup gerado 💾");
+}
+function importBackup(input){
+  var file=input.files && input.files[0];
+  if(!file) return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    try{
+      var payload=JSON.parse(reader.result);
+      var data=payload && payload.data;
+      if(!data || !Array.isArray(data.leads)) throw new Error("formato");
+      confirmBox("Restaurar backup?",
+        "Isso substitui os leads, interações e metas da sua conta pelos do arquivo ("+data.leads.length+" leads). Continuar?",
+        "Restaurar",function(){
+          var user=currentUser();
+          state.data[user.id]={
+            leads:data.leads,
+            interactions:Array.isArray(data.interactions)? data.interactions:[],
+            goals:data.goals||{leads:40,closures:10,plates:30,revenue:3000}
+          };
+          save(); render(); toast("Backup restaurado ✅");
+        });
+    }catch(e){ toast("⚠️ Arquivo de backup inválido."); }
+    input.value="";
+  };
+  reader.readAsText(file);
+}
+
+/* ---------- Init ---------- */
+function flushSave(){ try{ persist(false); }catch(e){} }
+if(typeof document!=="undefined" && document.addEventListener){
+  document.addEventListener("visibilitychange",function(){ if(document.hidden) flushSave(); });
+}
+if(typeof window!=="undefined" && window.addEventListener){
+  window.addEventListener("pagehide",flushSave);
+  window.addEventListener("beforeunload",flushSave);
+}
+(function init(){
+  var appEl=$("app");
+  if(appEl) appEl.innerHTML='<div class="loading">🛡️ Carregando seus leads...</div>';
+  var done=false;
+  function finish(){
+    if(done) return; done=true;
+    if(!currentUser()) authMode = state.users.length? "login" : "register";
+    render();
+  }
+  /* nunca travar a abertura esperando o IndexedDB */
+  setTimeout(finish, 2500);
+  idbGet().then(function(idbState){
+    if(idbState) state = mergeStates(state, idbState);
+    /* migra/espelha o resultado nos dois armazenamentos, sem apagar nada */
+    persist(false);
+    finish();
+  }).catch(function(){ finish(); });
+})();
+</script>
+</body>
+</html>
